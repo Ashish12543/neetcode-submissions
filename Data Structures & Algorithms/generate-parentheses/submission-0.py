@@ -1,0 +1,24 @@
+class Solution:
+    def generateParenthesis(self, n: int) -> List[str]:
+
+        res = []
+
+        def backtrack(current, open_count, close_count):
+
+            if open_count == n and close_count == n:
+                res.append("".join(current))
+                return
+
+            if open_count < n:
+                current.append('(')
+                backtrack(current, open_count + 1, close_count)
+                current.pop()
+
+            if close_count < open_count:
+                current.append(')')
+                backtrack(current, open_count, close_count + 1)
+                current.pop()
+
+        backtrack([], 0, 0)
+        return res
+        
